@@ -49,7 +49,7 @@ public class PowerReceiver extends BroadcastReceiver {
         PendingIntent pi = PendingIntent.getActivity(ctx, 0, show,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification n = new Notification.Builder(ctx, CHANNEL)
-                .setSmallIcon(android.R.drawable.stat_sys_battery_charging)
+                .setSmallIcon(android.R.drawable.stat_notify_sync)
                 .setContentTitle("充电中")
                 .setContentText("点开查看充电状态")
                 .setCategory(Notification.CATEGORY_CALL)
