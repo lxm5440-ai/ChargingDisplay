@@ -70,6 +70,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        WatchService.start(this, false);
         boolean overlay = Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this);
         PowerManager pm = getSystemService(PowerManager.class);
         boolean batteryOk = pm == null || pm.isIgnoringBatteryOptimizations(getPackageName());
@@ -77,7 +78,8 @@ public class MainActivity extends Activity {
                 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
         status.setText("悬浮窗：" + (overlay ? "已开 ✓" : "未开 ✗")
                 + "　电池无限制：" + (batteryOk ? "已开 ✓" : "未开 ✗")
-                + "　通知：" + (notifOk ? "已开 ✓" : "未开 ✗"));
+                + "　通知：" + (notifOk ? "已开 ✓" : "未开 ✗")
+                + "\n监听服务：" + (WatchService.running ? "运行中 ✓（通知栏有常驻通知属正常）" : "未运行，重新打开本应用"));
     }
 
     private int dp(int v) {
