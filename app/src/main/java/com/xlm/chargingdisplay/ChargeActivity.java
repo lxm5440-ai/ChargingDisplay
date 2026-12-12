@@ -32,12 +32,13 @@ public class ChargeActivity extends Activity {
         }
     };
 
+    private int frame = 0;
     private final Runnable loop = new Runnable() {
         @Override
         public void run() {
-            update();
+            if (frame++ % 20 == 0) update();
             view.tick();
-            handler.postDelayed(this, 1000);
+            handler.postDelayed(this, 50);
         }
     };
 

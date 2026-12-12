@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
         root.setPadding(pad, pad, pad, pad);
         root.setBackgroundColor(0xFF0B0F1A);
 
-        TextView title = text("⚡ 充电常驻显示", 26, Color.WHITE, true);
+        TextView title = text("充电常驻显示", 26, Color.WHITE, true);
         root.addView(title);
         root.addView(text("插上充电器自动全屏显示 One UI 8 药丸动画、电量、功率和预计充满时间，一直不消失；拔掉自动退出。息屏时插电也会亮屏显示。", 15, 0xFFB8C0CC, false));
 
